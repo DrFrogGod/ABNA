@@ -214,7 +214,6 @@ function loadLogs() {
 
     // ---------- COMMAND HANDLER ----------
     function handleCommand(command, term) {
-        
         command = command.trim().toLowerCase();
 
         if (command === "home") {
@@ -238,21 +237,23 @@ function loadLogs() {
             return;
         }
 
-        navigateCommand(command);
-    }
         if (command === "help") {
             term.echo("Commands:");
             term.echo("list_log");
             term.echo("open [log]");
-        } 
-        else if (command === "list_log") {
+            return;
+        }
+
+        if (command === "list_log") {
             term.echo("Available logs:");
             for (let file in LOG_SECURITY) {
                 if (canAccessLog(file)) {
                     term.echo("- " + file + " : " + LOG_DISPLAY[file]);
                 }
             }
-        } 
+            return;
+        }
+
         /*else if (command.startsWith("open ")) {
             const file = command.split(" ")[1];
             if (!LOG_SECURITY[file]) { term.echo("File does not exist."); return; }
@@ -266,6 +267,9 @@ function loadLogs() {
             term.echo("Unknown command.");
         }
     }*/
+
+        navigateCommand(command);
+    }
 
     // ---------- OPEN LOG ----------
     function showHome() {
